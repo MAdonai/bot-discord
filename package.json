@@ -1,0 +1,22 @@
+{
+  "name": "petit-donut",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node bot/index.js"
+  },
+  "author": "ZARSSAK",
+  "license": "ISC",
+  "dependencies": {
+    "@discordjs/voice": "^0.7.5",
+    "discord.js": "^13.3.1",
+    "ffmpeg-static": "^4.4.0",
+    "fs": "^0.0.1-security",
+    "mongoose": "^6.1.1",
+    "node-fetch": "^2.6.6",
+    "topgg-autoposter": "^2.0.1",
+    "translatte": "^3.0.1",
+    "ytdl-core": "^4.9.1"
+  }
+}
