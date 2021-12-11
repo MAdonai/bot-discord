@@ -1,17 +1,28 @@
 //requires
-const {Client, Collection, MessageEmbed} = require('discord.js');
+const {Client, Collection, MessageEmbed, Intents} = require('discord.js');
 const {SlashCommandBuilder} = require("@discordjs/builders");
 const {AutoPoster} = require("topgg-autoposter");
 const {readdir} = require("fs");
 const fetch = require("node-fetch");
 const config = require("./config.json");
 const mongoose = require("mongoose");
-const Guild = require("./models/Schemas/Guild.js");
 const translate = require("translatte");
+const Guild = require("./models/Schemas/Guild.js");
+const User = require("./models/Schemas/User.js");
 
+//connect to database
 mongoose.connect("mongodb+srv://zarssak:lumpy10oct@index.nslxn.mongodb.net/index?retryWrites=true&w=majority")
 .then(() => {
     console.log("connected to database");
+});
+
+const client = new Client({
+    intents: [
+        Intents.FLAGS.GUILD_MESSAGES,
+        Intents.FLAGS.GUILD_MEMBERS,
+        Intents.FLAGS.GUILDS,
+        Intents.FLAGS.GUILD_BANS
+    ]
 });
 
 //commands
@@ -32,32 +43,47 @@ readdir(path = `${__dirname}/models/commands/`, (err, dirs) => dirs.forEach((dir
     }));
 }));
 
-const client = new Client({
-    intents: [
-        "GUILDS",
-        "GUILD_MESSAGES",
-        "GUILD_MEMBERS",
-        "GUILD_VOICE_STATES"
-    ]
-});
-
 //bot login
 client.login(config.token);
 
 //bot ready
 client.on("ready", async () => {
     //await client.application.commands.set(slashCommandsList);
-    let memberCount = 0;
-    client.guilds.cache.forEach(async (guild) => {
-        memberCount += guild.memberCount;
-    });
     client.user.setActivity({
-        name: `/help | ${memberCount} users | ${client.guilds.cache.size} guilds`,
+        name: `/help | ${client.guilds.cache.size} guilds`,
         type: "LISTENING"
     });
     console.log("ready");
     AutoPoster(config.autoposterToken, client);
 });
+
+//messages
+client.on("messageCreate", async (message) => {
+    if(message.author.bot) return;
+    await User.findOne({id: message.author.id}).then(async (user) => {
+        let coins = await user.get("coins") + 1;
+        let experience = await user.get("experience") + 1;
+        let level = await user.get("level");
+        if(experience === 10){
+            experience = 0;
+            level++;
+            message.author.send(`You reached level ${level}!`);
+        }
+        await User.findOneAndUpdate({id: message.author.id}, {coins, experience, level});
+    })
+    .catch(async () => {
+        let user = new User({
+            id: message.author.id,
+            username: message.author.username,
+            discriminator: message.author.discriminator,
+            avatarURL: message.author.avatarURL(),
+            coins: 0,
+            experience: 0,
+            level: 0
+        });
+        await user.save()
+    });
+})
 
 //interactions
 client.on("interactionCreate", async (interaction) => {
@@ -77,7 +103,8 @@ client.on("interactionCreate", async (interaction) => {
         fetch,
         Guild,
         translate,
-        language
+        language,
+        User
     }
     await commands.get(interaction.commandName).run(commandArguments).then(async () => {
         console.log(`command ${interaction.commandName} used with success by ${interaction.user.username}#${interaction.user.discriminator}`);
