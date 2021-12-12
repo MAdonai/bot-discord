@@ -11,11 +11,11 @@ module.exports = {
     help,
     slashCommand,
     async run(parameters){
-        let {interaction, embed, commands} = parameters;
+        let {interaction, embed, slashCommands} = parameters;
         embed
         .setTitle("commands List")
         .setDescription(`This is the commands you can use on the guild \`${interaction.guild.name}\`\nuse prefix "/"\n[vote to support :)](https://top.gg/bot/777291601910300752/vote)`)
-        commands.forEach((value, key) => {
+        slashCommands.forEach((value, key) => {
             if(!value.help.admin){
                 embed.addField("/" + key, value.help.description);
             }

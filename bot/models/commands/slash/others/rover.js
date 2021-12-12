@@ -11,7 +11,7 @@ module.exports = {
     help,
     slashCommand,
     async run(parameters) {
-        let {interaction, fetch} = parameters, {getCurrentDate, getRandomInt} = require('../../functions');
+        let {interaction, fetch} = parameters, {getCurrentDate, getRandomInt} = require('../../../functions');
         fetch(`https://api.nasa.gov/mars-photos/api/v1/rovers/curiosity/photos?earth_date=${getCurrentDate()}&api_key=LZqgaQrJQtkRtWQWFeVyr9Rblt6EWs4gWqVWFWCO`)
         .then(async (response) => {
             if(!response.ok || response.status !== 200 || response.statusText !== "OK"){

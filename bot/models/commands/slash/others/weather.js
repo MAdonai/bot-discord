@@ -23,11 +23,13 @@ module.exports = {
             const data = await response.json();
             let localisation = `city: ${data.location.name}\ncountry: ${data.location.country}\nregion: ${data.location.region}`;
             let conditions = `${data.current.condition.text}\ntemperature: ${data.current.temp_c}°C\nhumidity: ${data.current.humidity}%\nwind direction: ${data.current.wind_degree}°\nwind speed: ${data.current.wind_kph}Km/h\nUV indice: ${data.current.uv}`;
-            await translate(localisation, {to: language, from: "en"}).then((result) => embed.addField("localisation", result.text));
-            await translate(conditions, {to: language, from: "en"}).then((result) => embed.addField("conditions", result.text));
+            localisation = await translate(localisation, {from: "en", to: language});
+            conditions = await translate(conditions, {from: "en", to: language});
             embed
             .setAuthor(client.user.username, client.user.avatarURL())
             .setTitle("weather")
+            .addField("localisation", localisation.text)
+            .addField("conditions", conditions.text)
             .setDescription(`[show on google maps](https://www.google.com/maps/@${data.location.lat},${data.location.lon},14z)`)
             .setThumbnail("http:" + data.current.condition.icon);
             interaction.reply({embeds: [embed]});

@@ -15,8 +15,8 @@ module.exports = {
         await User.findOne({id: interaction.user.id}).then(async (user) => {
             let level = user.get("level")
             let description = `You are level ${level} and you have ${user.get("coins")} coins!`;
-            await translate(description, {to: language}).then((result) => embed.setDescription(result.text));
-            embed.setThumbnail(user.get("avatarURL"))
+            embed.setDescription(await translate(description, {to: language}).text)
+            .setThumbnail(user.get("avatarURL"))
             interaction.reply({embeds: [embed]});
         }).catch(async () => {
             let user = new User({
@@ -32,8 +32,8 @@ module.exports = {
             await User.findOne({id: interaction.user.id}).then(async (user) => {
                 let level = user.get("level")
                 let description = `You are level ${level} and you have ${user.get("coins")} coins!`;
-                await translate(description, {to: language}).then((result) => embed.setDescription(result.text));
-                embed.setThumbnail(user.get("avatarURL"));
+                embed.setDescription(await translate(description, {to: language}).text)
+                .setThumbnail(user.get("avatarURL"));
                 interaction.reply({embeds: [embed]});
             });
         });

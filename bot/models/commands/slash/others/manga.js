@@ -24,9 +24,10 @@ module.exports = {
         .then(async response => {
             data = await response.json();
             let description = data.results[0].synopsis + `\n${data.results[0].episodes} episodes`;
-            await translate(description, {to: language, from: "en"}).then((result) => embed.setDescription(result.text));
+            description = await translate(description, {to: language, from: "en"});
             embed
             .setTitle(data.results[0].title)
+            .setDescription(description.text)
             .setURL(data.results[0].url)
             .setThumbnail(data.results[0].image_url)
             interaction.reply({embeds: [embed]});

@@ -12,13 +12,12 @@ module.exports =  {
     slashCommand,
     async run(parameters) {
         const {interaction, embed, fetch, language, translate} = parameters;
-        const {getCurrentDate} = require("../../functions");
         fetch("https://api.nasa.gov/planetary/apod?hd=true&api_key=0a2s9lzTxwHMsVhLG5RojKd27kGtEkQlWvlOAgDx")
         .then(async (response) => {
             let data = await response.json();
-            let description = data.explanation;
-            await translate(description, {to: language, from: "en"}).then((result) => embed.setDescription(result.text));
+            let description = await translate(data.explanation, {to: language, from: "en"});
             embed
+            .setDescription(description.text)
             .setTitle(`${data.title} | ${data.date}`)
             .setImage(data.url)
             .setURL(data.hdurl)
