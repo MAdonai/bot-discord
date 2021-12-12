@@ -64,7 +64,7 @@ client.on("messageCreate", async (message) => {
         let coins = await user.get("coins") + 1;
         let experience = await user.get("experience") + 1;
         let level = await user.get("level");
-        if(experience === 10){
+        if(experience === 20){
             experience = 0;
             level++;
             message.author.send(`You reached level ${level}!`);
