@@ -1,23 +1,23 @@
 const help = {
-    name: "kick",
-    description: "kick a user",
+    name: "ban",
+    description: "ban a user",
     admin: true
 }
-const {SlashCommandBuilder} = require("../../../index");
+const {SlashCommandBuilder} = require("@discordjs/builders");
 let slashCommand = new SlashCommandBuilder()
 .setName(help.name)
 .setDescription(help.description)
-.addUserOption((builder) => builder.setName("user").setDescription("user to kick").setRequired(true))
+.addUserOption((builder) => builder.setName("user").setDescription("user to ban").setRequired(true))
 module.exports = {
     help,
     slashCommand,
     async run(parameters) {
         let {interaction} = parameters;
-        if(interaction.memberPermissions.has("KICK_MEMBERS"))
+        if(interaction.memberPermissions.has("BAN_MEMBERS"))
         {
             let user = interaction.options.getUser("user");
-            interaction.guild.members.kick(user).then(() => {
-                interaction.reply(`${user.username} has been kicked`)
+            interaction.guild.members.ban(user).then(() => {
+                interaction.reply(`${user.username} has been banned`)
             }).catch((err) => {
                 console.error(err);
             });

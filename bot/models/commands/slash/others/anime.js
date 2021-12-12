@@ -1,20 +1,20 @@
 const help = {
-    name: "manga",
-    description: "give a manga",
+    name: "anime",
+    description: "give a anime",
     admin: false
 }
-const {SlashCommandBuilder} = require("../../../index");
+const {SlashCommandBuilder} = require("@discordjs/builders");
 let slashCommand = new SlashCommandBuilder()
 .setName(help.name)
 .setDescription(help.description)
-.addStringOption((builder) => builder.setName("manga").setDescription("manga to search").setRequired(true))
+.addStringOption((builder) => builder.setName("anime").setDescription("anime to search").setRequired(true));
 module.exports = {
     help,
     slashCommand,
     async run(parameters) {
-        const {interaction, fetch, embed, language, translate} = parameters;
-        const manga = interaction.options.getString("manga");
-        fetch(`https://jikan1.p.rapidapi.com/search/manga?q=${manga}`, {
+        const {interaction, fetch, embed, translate, language} = parameters;
+        const anime = interaction.options.getString("anime");
+        fetch(`https://jikan1.p.rapidapi.com/search/anime?q=${anime}`, {
             "method": "GET",
             "headers": {
                 "x-rapidapi-key": "f740dfd8b0msha4c7ad9cc7e5716p13e558jsn7b763ba83921",

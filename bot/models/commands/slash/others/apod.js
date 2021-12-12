@@ -3,7 +3,7 @@ const help = {
     description: "give today's picture",
     admin: false
 }
-const {SlashCommandBuilder} = require("../../../index");
+const {SlashCommandBuilder} = require("@discordjs/builders");
 let slashCommand = new SlashCommandBuilder()
 .setName(help.name)
 .setDescription(help.description);

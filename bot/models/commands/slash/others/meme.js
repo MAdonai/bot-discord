@@ -1,9 +1,9 @@
 const help = {
-    name: "cat",
-    description: "give random cat picture",
+    name: "meme",
+    description: "give meme",
     admin: false
 }
-const {SlashCommandBuilder} = require("../../../index");
+const {SlashCommandBuilder} = require("@discordjs/builders");
 let slashCommand = new SlashCommandBuilder()
 .setName(help.name)
 .setDescription(help.description);
@@ -12,14 +12,14 @@ module.exports = {
     slashCommand,
     async run(parameters){
         let {interaction, fetch} = parameters;
-        fetch("http://aws.random.cat/meow")
+        fetch("https://meme-api.herokuapp.com/gimme")
         .then(async (response) => {
             let data = await response.json();
-            interaction.reply(data.file);
+            interaction.reply(data.url);
         })
-        .catch((err) => {
-            interaction.reply("pas de chat");
+        .catch(async (err) => {
             console.error(err);
+            interaction.reply("no meme");
         });
     }
 }

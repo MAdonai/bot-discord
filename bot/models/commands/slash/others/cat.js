@@ -1,9 +1,9 @@
 const help = {
-    name: "dog",
-    description: "give random dog picture",
+    name: "cat",
+    description: "give random cat picture",
     admin: false
 }
-const {SlashCommandBuilder} = require("../../../index");
+const {SlashCommandBuilder} = require("@discordjs/builders");
 let slashCommand = new SlashCommandBuilder()
 .setName(help.name)
 .setDescription(help.description);
@@ -12,14 +12,14 @@ module.exports = {
     slashCommand,
     async run(parameters){
         let {interaction, fetch} = parameters;
-        fetch("https://random.dog/woof.json")
+        fetch("http://aws.random.cat/meow")
         .then(async (response) => {
             let data = await response.json();
-            interaction.reply(data.url);
+            interaction.reply(data.file);
         })
         .catch((err) => {
+            interaction.reply("pas de chat");
             console.error(err);
-            interaction.reply("pas de chien");
         });
     }
 }
