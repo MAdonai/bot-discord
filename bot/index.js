@@ -57,6 +57,11 @@ client.on("ready", async () => {
     AutoPoster(config.autoposterToken, client);
 });
 
+//error
+client.on("error", async (error) => {
+    console.log(error);
+})
+
 //messages
 client.on("messageCreate", async (message) => {
     if(message.author.bot) return;

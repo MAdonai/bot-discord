@@ -17,7 +17,7 @@ module.exports =  {
         .then(async (response) => {
             let data = await response.json();
             let description = data.explanation;
-            await translate(description, {to: language}).then((result) => embed.setDescription(result.text));
+            await translate(description, {to: language, from: "en"}).then((result) => embed.setDescription(result.text));
             embed
             .setTitle(`${data.title} | ${data.date}`)
             .setImage(data.url)
