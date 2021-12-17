@@ -15,7 +15,8 @@ module.exports = {
         await User.findOne({id: interaction.user.id}).then(async (user) => {
             let level = user.get("level")
             let description = `You are level ${level} and you have ${user.get("coins")} coins!`;
-            embed.setDescription(await translate(description, {to: language}).text)
+            description = await await translate(description, {to: language})
+            embed.setDescription(description.text)
             .setThumbnail(user.get("avatarURL"))
             interaction.reply({embeds: [embed]});
         }).catch(async () => {
@@ -32,7 +33,8 @@ module.exports = {
             await User.findOne({id: interaction.user.id}).then(async (user) => {
                 let level = user.get("level")
                 let description = `You are level ${level} and you have ${user.get("coins")} coins!`;
-                embed.setDescription(await translate(description, {to: language}).text)
+                description = await translate(description, {to: language});
+                embed.setDescription(description.text)
                 .setThumbnail(user.get("avatarURL"));
                 interaction.reply({embeds: [embed]});
             });

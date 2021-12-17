@@ -14,7 +14,7 @@ module.exports = {
     async run(parameters) {
         let {client, embed, fetch, interaction, translate, language} = parameters;
         let city = interaction.options.getString("city");
-        fetch(`http://api.weatherapi.com/v1/current.json?q=${city}&key=b4dc37b48ec149d186a201310210103&lang=${language}`)
+        fetch(`http://api.weatherapi.com/v1/current.json?q=${city}&key=b4dc37b48ec149d186a201310210103&lang=en`)
         .then(async (response) => {
             if(!response.ok || response.status !== 200 || response.statusText !== "OK"){
                 interaction.reply("incorrect city");
