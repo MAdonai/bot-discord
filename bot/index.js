@@ -1,6 +1,6 @@
 //requires
 const {Client, Collection, MessageEmbed, Intents, TextChannel, Role} = require('discord.js');
-const music = require("@koenie06/discord.js-music");
+//const music = require("@koenie06/discord.js-music");
 const {AutoPoster} = require("topgg-autoposter");
 const {readdir} = require("fs");
 const fetch = require("node-fetch");
@@ -170,7 +170,7 @@ const client = new Client({
             translate,
             language,
             User,
-            music
+            //music
         }
         await slashCommands.get(interaction.commandName).run(commandArguments).then(async () => {
             console.log(`command ${interaction.commandName} used with success by ${interaction.user.username}#${interaction.user.discriminator}`);
