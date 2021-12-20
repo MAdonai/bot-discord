@@ -1,7 +1,7 @@
 //requires
 const {Client, Collection, MessageEmbed, Intents, TextChannel, Role} = require('discord.js');
 //const music = require("@koenie06/discord.js-music");
-const {AutoPoster} = require("topgg-autoposter");
+const {Api} = require("@top-gg/sdk");
 const {readdir} = require("fs");
 const fetch = require("node-fetch");
 const config = require("./config.json");
@@ -10,6 +10,7 @@ const translate = require("translatte");
 const Guild = require("./models/Schemas/Guild.js");
 const User = require("./models/Schemas/User.js");
 
+module.exports = app;
 const client = new Client({
     intents: [
         Intents.FLAGS.GUILD_MESSAGES,
@@ -21,12 +22,15 @@ const client = new Client({
     ]
 });
 
+
+
 (async () => {
     //connect to database
     await mongoose.connect("mongodb+srv://zarssak:lumpy10oct@index.nslxn.mongodb.net/index?retryWrites=true&w=majority")
     .then(() => {
         console.log("connected to database");
     });
+
     //commands
     const slashCommands = new Collection();
     let slashCommandsList = new Array();
@@ -53,17 +57,25 @@ const client = new Client({
         });
     });
 
-    //bot login
-    client.login(config.token);
     //bot ready
     client.on("ready", async () => {
         //await client.application.commands.set(slashCommandsList);
-        client.user.setActivity({
-            name: `/help | ${client.guilds.cache.size} guilds`,
-            type: "LISTENING"
+        client.user.setPresence({
+            status: "online",
+            afk: false,
+            activities: [
+                {
+                    name: `/help | ${client.guilds.cache.size} guilds`,
+                    type: "STREAMING",
+                    url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+                }
+            ]
+        });
+        let api = new Api(config.topggToken);
+        await api.postStats({
+            serverCount: client.guilds.cache.size
         });
         console.log("ready");
-        AutoPoster(config.autoposterToken, client);
     });
     //error
     client.on("error", async (error) => {
@@ -200,4 +212,6 @@ const client = new Client({
             }
         }
     });
+    //bot login
+    client.login(config.token);
 })();
