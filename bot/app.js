@@ -5,4 +5,4 @@ let webhook = new Webhook("test")
 app.post("/webhook", webhook.listener((vote) =>  {
     console.log(vote);
 }));
-app.listen(3000);
+app.listen(80);
