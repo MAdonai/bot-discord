@@ -1,12 +1,12 @@
 {
-  "name": "petit-donut",
+  "name": "bot discord",
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
   "scripts": {
     "start": "node bot/server.js"
   },
-  "author": "ZARSSAK",
+  "author": "AMonvoisin",
   "license": "ISC",
   "dependencies": {
     "@discordjs/opus": "^0.5.3",
